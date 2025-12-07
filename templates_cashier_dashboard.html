@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Your Inventory</h3>
+  <a class="btn btn-outline-primary" href="{{ url_for('add_item') }}">+ Add Item</a>
+</div>
+<div class="row g-3">
+  {% for item in items %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <img src="{{ item.image }}" class="card-img-top" style="height:160px; object-fit:cover">
+      <div class="card-body">
+        <h5 class="card-title">{{ item.name }}</h5>
+        <p class="small text-muted">{{ item.description }}</p>
+        <div class="d-flex justify-content-between">
+          <div><strong>${{ '%.2f'|format(item.price) }}</strong></div>
+          <div class="text-muted">{{ item.stock }} pcs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No items yet. Add one above.</p>
+  {% endfor %}
+</div>
+{% endblock %}

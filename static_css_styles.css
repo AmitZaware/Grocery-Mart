@@ -1,0 +1,15 @@
+body {
+  background: linear-gradient(180deg,#f8fafc, #ffffff);
+}
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+.navbar-brand i {
+  margin-right: 8px;
+}
+.sticky-top .card {
+  max-height: 70vh;
+  overflow: auto;
+}
+#cart-contents ul { list-style:none; padding-left:0; }
